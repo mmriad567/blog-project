@@ -1,0 +1,16 @@
+{% extends "blog/base.html" %}
+{% block title %}{{post.title}}{% endblock title %}
+{% block content %}
+
+    <div class="container my-5">
+        <h1>{{post.title}}</h1>
+        <div>
+            <p class=" text-muted small">{{post.published_date|date:"d M, Y" }} | Author:{{post.author.username}}</p>
+            <p>{{post.content|linebreaksbr}}</p>
+        </div>
+        
+        <a href="{% url "post_edit" pk=post.pk %}" class="btn btn-success">Edit Post</a>
+        <a href="{% url "post_delete" pk=post.pk %}" class="btn btn-danger">Delete Post</a>
+    </div>
+
+{% endblock content %}

@@ -1,0 +1,14 @@
+{% extends "blog/base.html" %}
+{% block title %}This is sign up form{% endblock title %}
+{% block content %}
+
+    <h1 class="text-center">This is sign up form</h1>
+    <form action="" method="post">
+        {% csrf_token %}
+        {{form.as_p}}
+        <button type="submit" class="btn btn-primary">Sign Up</button>
+    </form>
+
+    <p>You hanve alreay accounts? <a href="{% url "login" %}">Login</a></p>
+
+{% endblock content %}

@@ -1,0 +1,16 @@
+{% extends "blog/base.html" %}
+{% block title %}create new post or edit the post{% endblock title %}
+{% block content %}
+
+    <div class="container">
+        <h1 class="text-center my-4">Create or Edit post Form</h1>
+        <form action="" method="post">
+            {% csrf_token %}
+            {{form.as_p}}
+            <button type="submit" class="btn btn-primary">Publish</button>
+        </form>
+    </div>
+
+
+
+{% endblock content %}

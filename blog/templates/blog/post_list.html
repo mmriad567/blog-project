@@ -1,0 +1,25 @@
+{% extends "blog/base.html" %}
+{% block title %}This is Home page{% endblock title %}
+{% block content %}
+
+    <h1 class="text-center">This is home page</h1>
+
+    {% for post in posts %}
+    
+        <div class="card mb-4">
+            <div class="card-body">
+                <h2 class="card-title"><a href="{% url "post_detail" pk=post.pk %}" class="text-decoration-none text-dark">{{post.title}}</a></h2>
+                <p class="card-text text-muted small">{{post.published_date|date:"d M, Y" }} | Author:{{post.author.username}}</p>
+                <p class="card-text">{{post.content|truncatewords:30}}</p>
+                <a href="{% url "post_detail" pk=post.pk %}" class="btn btn-primary btn-sm">Read more</a>
+            </div>
+            
+        </div>
+
+        
+        {%empty%}
+            <p>There are no post here now</p>
+    
+    {% endfor %}
+
+{% endblock content %}
